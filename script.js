@@ -167,11 +167,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. Populate Data Table
     const tableData = [
-        { source: 'Google', color: '#00cec9', visitors: '12,450', bounceRate: '35.2%', conversion: '4.5%' },
-        { source: 'Direct', color: '#6c5ce7', visitors: '8,210', bounceRate: '48.1%', conversion: '2.8%' },
-        { source: 'Twitter', color: '#0984e3', visitors: '1,540', bounceRate: '65.4%', conversion: '1.2%' },
-        { source: 'LinkedIn', color: '#00b894', visitors: '1,200', bounceRate: '42.3%', conversion: '3.1%' },
-        { source: 'Facebook', color: '#3b5998', visitors: '980', bounceRate: '58.7%', conversion: '0.9%' }
+        { source: 'Google', color: '#00cec9', visitors: '12,450', bounceRate: '35.2%', conversion: '4.5%', fraudRisk: 'Low', fraudColor: '#00b894' },
+        { source: 'Direct', color: '#6c5ce7', visitors: '8,210', bounceRate: '48.1%', conversion: '2.8%', fraudRisk: 'Medium', fraudColor: '#fdcb6e' },
+        { source: 'Twitter', color: '#0984e3', visitors: '1,540', bounceRate: '65.4%', conversion: '1.2%', fraudRisk: 'High', fraudColor: '#ff7675' },
+        { source: 'LinkedIn', color: '#00b894', visitors: '1,200', bounceRate: '42.3%', conversion: '3.1%', fraudRisk: 'Low', fraudColor: '#00b894' },
+        { source: 'Facebook', color: '#3b5998', visitors: '980', bounceRate: '58.7%', conversion: '0.9%', fraudRisk: 'Medium', fraudColor: '#fdcb6e' }
     ];
 
     const tableBody = document.getElementById('tableBody');
@@ -187,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <td><strong>${row.visitors}</strong></td>
             <td>${row.bounceRate}</td>
             <td style="color: var(--success);">${row.conversion}</td>
+            <td><span style="color: ${row.fraudColor}; padding: 4px 8px; background: rgba(255,255,255,0.05); border-radius: 4px; font-size: 0.85em;">${row.fraudRisk}</span></td>
         `;
         tableBody.appendChild(tr);
     });
